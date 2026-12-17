@@ -1,74 +1,64 @@
 
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>STUDY TUBE</title>
+<title>STUDY TUBE 2.0</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:#fff;
- font-family:Arial,sans-serif;padding:20px;
-}
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:22px 0}
-.logo{font-size:28px;font-weight:bold;letter-spacing:2px}
+body{margin:0;background:#090909;color:white;font-family:Arial;padding:18px}
+.container{max-width:900px;margin:auto}
+header{text-align:center;padding:22px}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
 .logo span{color:#e50914}
-.subtitulo{color:#999;font-size:13px;margin-top:8px}
-.card{
- background:#171717;border:1px solid #292929;
- border-radius:15px;padding:18px;margin-bottom:18px;
-}
+.subtitulo{color:#999;font-size:12px;margin-top:8px}
+.card{background:#171717;border:1px solid #292929;border-radius:15px;padding:18px;margin-bottom:18px}
 h2{font-size:17px;margin:0 0 15px}
-input{
- width:100%;padding:14px;background:#101010;
- border:1px solid #333;border-radius:9px;
- color:white;font-size:14px;margin-bottom:10px;
-}
-button{
- border:0;border-radius:9px;padding:13px 16px;
- background:#e50914;color:white;font-weight:bold;
- cursor:pointer;font-size:14px;
-}
-button.secundario{background:#303030}
+input,select{width:100%;padding:13px;background:#101010;border:1px solid #333;border-radius:9px;color:white;margin-bottom:10px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#e50914;color:white;font-weight:bold;cursor:pointer}
+button.sec{background:#333}
 button:disabled{opacity:.5}
-.acoes{display:flex;gap:9px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.conta{background:#222;border:1px solid #333;border-radius:10px;padding:12px}
+.conta strong{display:block;margin-bottom:7px}
+.email{font-size:12px;color:#bbb;overflow-wrap:anywhere;margin:8px 0}
+.estado{font-size:12px;color:#aaa;margin-bottom:10px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
 .acoes button{flex:1}
-.player{
- width:100%;aspect-ratio:16/9;background:#000;
- border-radius:12px;overflow:hidden;
-}
+.player{width:100%;aspect-ratio:16/9;background:black;border-radius:12px;overflow:hidden}
 #player{width:100%;height:100%}
 .status{color:#aaa;font-size:13px;margin-top:12px}
-.progresso{
- height:7px;background:#333;border-radius:10px;
- overflow:hidden;margin-top:12px
-}
+.progresso{height:7px;background:#333;border-radius:10px;margin-top:12px;overflow:hidden}
 #barra{height:100%;width:0;background:#e50914}
-.aula{
- background:#222;padding:13px;border-radius:9px;
- margin-top:9px;display:flex;align-items:center;
- gap:10px;
-}
+.aula{background:#222;padding:13px;border-radius:9px;margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .aula.ativa{border:1px solid #e50914}
-.nome{flex:1;font-size:13px;overflow-wrap:anywhere}
+.nome{flex:1;min-width:120px;font-size:13px;overflow-wrap:anywhere}
 .aula button{padding:8px 10px;font-size:12px}
-.vazio{color:#888;text-align:center;padding:15px}
+.aviso{font-size:12px;color:#aaa;line-height:1.5}
+.vazio{text-align:center;color:#888;padding:15px}
 .rodape{text-align:center;color:#666;font-size:11px;padding:20px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 <div class="container">
-
 <header>
  <div class="logo">STUDY <span>TUBE</span></div>
  <div class="subtitulo">SUA CENTRAL INTELIGENTE DE VIDEOAULAS</div>
 </header>
+
+<div class="card">
+ <h2>👤 Minhas 8 contas Google</h2>
+ <p class="aviso">Conecte cada conta separadamente. As sessões são administradas pelo Firebase neste navegador.</p>
+ <div id="contas" class="grid">Carregando contas...</div>
+ <p id="authStatus" class="status">Inicializando autenticação...</p>
+</div>
 
 <div class="card">
  <h2>🎬 Reprodução de videoaulas</h2>
@@ -77,15 +67,17 @@ button:disabled{opacity:.5}
  <div class="progresso"><div id="barra"></div></div>
  <div class="acoes" style="margin-top:15px">
   <button onclick="iniciar()">▶ INICIAR ESTUDOS</button>
-  <button class="secundario" onclick="pausar()">Ⅱ PAUSAR</button>
-  <button class="secundario" onclick="avancar()">PRÓXIMA ⏭</button>
+  <button class="sec" onclick="pausar()">Ⅱ PAUSAR</button>
+  <button class="sec" onclick="avancar()">PRÓXIMA ⏭</button>
  </div>
 </div>
 
 <div class="card">
  <h2>➕ Cadastrar videoaula</h2>
- <input id="nome" placeholder="Nome da aula (ex.: Português - Aula 01)">
+ <input id="nome" placeholder="Nome da aula">
  <input id="link" placeholder="Cole aqui o link do YouTube">
+ <label class="aviso" for="contaAula">Conta associada à aula:</label>
+ <select id="contaAula"></select>
  <button onclick="adicionar()" style="width:100%">ADICIONAR À LISTA</button>
 </div>
 
@@ -93,15 +85,115 @@ button:disabled{opacity:.5}
  <h2>📚 Minha lista de estudos</h2>
  <div id="lista"></div>
  <div class="acoes" style="margin-top:15px">
-  <button class="secundario" onclick="limpar()">LIMPAR LISTA</button>
+  <button class="sec" onclick="limpar()">LIMPAR LISTA</button>
  </div>
 </div>
 
-<div class="rodape">STUDY TUBE 1.0 • SEU TEMPO, SEUS ESTUDOS</div>
+<div class="rodape">STUDY TUBE 2.0 • SEU TEMPO, SEUS ESTUDOS</div>
 </div>
 
-<script>
+<script type="module">
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+ getAuth, GoogleAuthProvider, signInWithPopup,
+ signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB_29b8LkKkIJjfnQZr8q1orYqxaWSptpHo",
+ authDomain: "study-tube-e7271.firebaseapp.com",
+ projectId: "study-tube-e7271",
+ storageBucket: "study-tube-e7271.firebasestorage.app",
+ messagingSenderId: "68095598007",
+ appId: "1:68095598007:web:34ae9a368f720006039c32"
+};
+
+const nomes = Array.from({length:8},(_,i)=>"Conta "+String(i+1).padStart(2,"0"));
+const contas = [];
+const apps = [];
+const auths = [];
+
+const authStatus = document.getElementById("authStatus");
+const contasDiv = document.getElementById("contas");
+const seletor = document.getElementById("contaAula");
+
+function mostrarContas(){
+ contasDiv.innerHTML="";
+ seletor.innerHTML='<option value="">Nenhuma conta selecionada</option>';
+
+ nomes.forEach((nome,i)=>{
+  const user=contas[i]||null;
+  const card=document.createElement("div");
+  card.className="conta";
+
+  const titulo=document.createElement("strong");
+  titulo.textContent=nome;
+
+  const estado=document.createElement("div");
+  estado.className="estado";
+  estado.textContent=user?"● Conectada":"○ Desconectada";
+
+  const email=document.createElement("div");
+  email.className="email";
+  email.textContent=user?user.email:"Nenhuma conta conectada";
+
+  const botao=document.createElement("button");
+  botao.className=user?"sec":"";
+  botao.textContent=user?"Desconectar":"Conectar com Google";
+  botao.onclick=()=>user?desconectar(i):conectar(i);
+
+  card.append(titulo,estado,email,botao);
+  contasDiv.appendChild(card);
+
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent=nome+(user?" — "+user.email:" — desconectada");
+  seletor.appendChild(option);
+ });
+}
+
+async function conectar(i){
+ try{
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  authStatus.textContent="Aguardando autorização Google...";
+  await signInWithPopup(auths[i],provider);
+  authStatus.textContent=nomes[i]+" conectada.";
+ }catch(e){
+  console.error(e);
+  authStatus.textContent="Não foi possível conectar: "+e.message;
+  alert("Erro no login Google: "+e.message);
+ }
+}
+
+async function desconectar(i){
+ try{
+  await signOut(auths[i]);
+ }catch(e){
+  alert("Erro ao desconectar: "+e.message);
+ }
+}
+
+for(let i=0;i<8;i++){
+ const app=initializeApp(firebaseConfig,"study-tube-conta-"+(i+1));
+ const auth=getAuth(app);
+ apps.push(app);
+ auths.push(auth);
+
+ onAuthStateChanged(auth,user=>{
+  contas[i]=user;
+  mostrarContas();
+ });
+}
+
+window.addEventListener("error",e=>console.error(e));
+mostrarContas();
+authStatus.textContent="Autenticação Firebase inicializada.";
+
+// Aulas
 let aulas=JSON.parse(localStorage.getItem("studyAulas")||"[]");
+aulas=aulas.map(a=>({...a,conta:a.conta??""}));
 let atual=0;
 let player=null;
 let pronto=false;
@@ -114,47 +206,57 @@ function salvar(){
 function extrairId(link){
  try{
   let u=new URL(link);
-  if(u.hostname==="youtu.be") return u.pathname.slice(1);
+  if(u.hostname==="youtu.be")return u.pathname.slice(1);
   if(u.hostname.includes("youtube.com")){
-   if(u.pathname==="/watch") return u.searchParams.get("v");
-   let partes=u.pathname.split("/");
-   if(["embed","shorts","live"].includes(partes[1])) return partes[2];
+   if(u.pathname==="/watch")return u.searchParams.get("v");
+   let p=u.pathname.split("/");
+   if(["embed","shorts","live"].includes(p[1]))return p[2];
   }
  }catch(e){}
  return null;
 }
 
-function adicionar(){
- let nome=document.getElementById("nome").value.trim();
- let link=document.getElementById("link").value.trim();
- let id=extrairId(link);
+window.adicionar=function(){
+ const nome=document.getElementById("nome").value.trim();
+ const link=document.getElementById("link").value.trim();
+ const id=extrairId(link);
+ const conta=seletor.value;
+
  if(!id){alert("Insira um link válido do YouTube.");return;}
- aulas.push({nome:nome||"Videoaula "+(aulas.length+1),id});
+
+ aulas.push({nome:nome||"Videoaula "+(aulas.length+1),id,conta});
  salvar();
  document.getElementById("nome").value="";
  document.getElementById("link").value="";
+};
+
+function nomeConta(i){
+ return i===""||i===undefined?"Sem conta associada":nomes[Number(i)]||"Sem conta associada";
 }
 
 function mostrarLista(){
- let div=document.getElementById("lista");
+ const div=document.getElementById("lista");
  div.innerHTML="";
  if(!aulas.length){
   div.innerHTML='<div class="vazio">Nenhuma aula cadastrada.</div>';
   return;
  }
  aulas.forEach((a,i)=>{
-  let item=document.createElement("div");
+  const item=document.createElement("div");
   item.className="aula"+(i===atual?" ativa":"");
-  let nome=document.createElement("div");
+  const nome=document.createElement("div");
   nome.className="nome";
-  nome.textContent=(i+1)+". "+a.nome;
-  let tocar=document.createElement("button");
+  nome.textContent=(i+1)+". "+a.nome+" • "+nomeConta(a.conta);
+
+  const tocar=document.createElement("button");
   tocar.textContent="▶";
   tocar.onclick=()=>reproduzir(i);
-  let excluir=document.createElement("button");
-  excluir.className="secundario";
+
+  const excluir=document.createElement("button");
+  excluir.className="sec";
   excluir.textContent="✕";
   excluir.onclick=()=>remover(i);
+
   item.append(nome,tocar,excluir);
   div.appendChild(item);
  });
@@ -176,31 +278,20 @@ function reproduzir(indice){
  atualizarStatus("Reproduzindo: "+aulas[atual].nome);
 }
 
-function iniciar(){
+window.iniciar=function(){
  if(!aulas.length){alert("Cadastre pelo menos uma aula.");return;}
- if(!pronto){
-  alert("O player ainda está carregando. Aguarde alguns segundos e tente novamente.");
-  return;
- }
- if(player.getPlayerState()===1){
-  player.playVideo();
- }else{
-  if(player.getPlayerState()===-1 || player.getPlayerState()===5){
-   reproduzir(atual);
-  }else{
-   player.playVideo();
-  }
- }
-}
+ if(!pronto){alert("Aguarde o carregamento do player.");return;}
+ reproduzir(atual);
+};
 
-function pausar(){
+window.pausar=function(){
  if(pronto)player.pauseVideo();
-}
+};
 
-function avancar(){
+window.avancar=function(){
  if(atual<aulas.length-1)reproduzir(atual+1);
  else atualizarStatus("Você chegou ao final da sua lista de estudos!");
-}
+};
 
 function remover(i){
  if(!confirm("Deseja remover esta aula?"))return;
@@ -211,22 +302,20 @@ function remover(i){
  if(aulas.length&&pronto)reproduzir(atual);
  else atualizarStatus("Aula removida.");
 }
+window.remover=remover;
 
-function limpar(){
+window.limpar=function(){
  if(!confirm("Deseja apagar todas as aulas cadastradas?"))return;
  aulas=[];
  atual=0;
  salvar();
  atualizarStatus("Lista limpa.");
-}
+};
 
-function onYouTubeIframeAPIReady(){
+window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player("player",{
   videoId:"",
-  playerVars:{
-   playsinline:1,
-   rel:0
-  },
+  playerVars:{playsinline:1,rel:0},
   events:{
    onReady:function(){
     pronto=true;
@@ -234,21 +323,18 @@ function onYouTubeIframeAPIReady(){
    },
    onStateChange:function(event){
     if(event.data===YT.PlayerState.ENDED){
-     if(atual<aulas.length-1){
-      reproduzir(atual+1);
-     }else{
-      atualizarStatus("Parabéns! Todas as aulas foram reproduzidas.");
-     }
+     if(atual<aulas.length-1)reproduzir(atual+1);
+     else atualizarStatus("Parabéns! Todas as aulas foram reproduzidas.");
     }
    },
    onError:function(){
-    atualizarStatus("Não foi possível reproduzir este vídeo. Verifique as permissões ou o link.");
+    atualizarStatus("Não foi possível reproduzir este vídeo. Verifique o link ou as permissões.");
    }
   }
  });
-}
+};
 
-let script=document.createElement("script");
+const script=document.createElement("script");
 script.src="https://www.youtube.com/iframe_api";
 document.head.appendChild(script);
 
