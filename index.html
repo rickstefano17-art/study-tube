@@ -1,1 +1,258 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>STUDY TUBE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:22px 0}
+.logo{font-size:28px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#e50914}
+.subtitulo{color:#999;font-size:13px;margin-top:8px}
+.card{
+ background:#171717;border:1px solid #292929;
+ border-radius:15px;padding:18px;margin-bottom:18px;
+}
+h2{font-size:17px;margin:0 0 15px}
+input{
+ width:100%;padding:14px;background:#101010;
+ border:1px solid #333;border-radius:9px;
+ color:white;font-size:14px;margin-bottom:10px;
+}
+button{
+ border:0;border-radius:9px;padding:13px 16px;
+ background:#e50914;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button.secundario{background:#303030}
+button:disabled{opacity:.5}
+.acoes{display:flex;gap:9px;flex-wrap:wrap}
+.acoes button{flex:1}
+.player{
+ width:100%;aspect-ratio:16/9;background:#000;
+ border-radius:12px;overflow:hidden;
+}
+#player{width:100%;height:100%}
+.status{color:#aaa;font-size:13px;margin-top:12px}
+.progresso{
+ height:7px;background:#333;border-radius:10px;
+ overflow:hidden;margin-top:12px
+}
+#barra{height:100%;width:0;background:#e50914}
+.aula{
+ background:#222;padding:13px;border-radius:9px;
+ margin-top:9px;display:flex;align-items:center;
+ gap:10px;
+}
+.aula.ativa{border:1px solid #e50914}
+.nome{flex:1;font-size:13px;overflow-wrap:anywhere}
+.aula button{padding:8px 10px;font-size:12px}
+.vazio{color:#888;text-align:center;padding:15px}
+.rodape{text-align:center;color:#666;font-size:11px;padding:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">STUDY <span>TUBE</span></div>
+ <div class="subtitulo">SUA CENTRAL INTELIGENTE DE VIDEOAULAS</div>
+</header>
+
+<div class="card">
+ <h2>🎬 Reprodução de videoaulas</h2>
+ <div class="player"><div id="player"></div></div>
+ <div id="status" class="status">Adicione suas aulas para começar.</div>
+ <div class="progresso"><div id="barra"></div></div>
+ <div class="acoes" style="margin-top:15px">
+  <button onclick="iniciar()">▶ INICIAR ESTUDOS</button>
+  <button class="secundario" onclick="pausar()">Ⅱ PAUSAR</button>
+  <button class="secundario" onclick="avancar()">PRÓXIMA ⏭</button>
+ </div>
+</div>
+
+<div class="card">
+ <h2>➕ Cadastrar videoaula</h2>
+ <input id="nome" placeholder="Nome da aula (ex.: Português - Aula 01)">
+ <input id="link" placeholder="Cole aqui o link do YouTube">
+ <button onclick="adicionar()" style="width:100%">ADICIONAR À LISTA</button>
+</div>
+
+<div class="card">
+ <h2>📚 Minha lista de estudos</h2>
+ <div id="lista"></div>
+ <div class="acoes" style="margin-top:15px">
+  <button class="secundario" onclick="limpar()">LIMPAR LISTA</button>
+ </div>
+</div>
+
+<div class="rodape">STUDY TUBE 1.0 • SEU TEMPO, SEUS ESTUDOS</div>
+</div>
+
+<script>
+let aulas=JSON.parse(localStorage.getItem("studyAulas")||"[]");
+let atual=0;
+let player=null;
+let pronto=false;
+
+function salvar(){
+ localStorage.setItem("studyAulas",JSON.stringify(aulas));
+ mostrarLista();
+}
+
+function extrairId(link){
+ try{
+  let u=new URL(link);
+  if(u.hostname==="youtu.be") return u.pathname.slice(1);
+  if(u.hostname.includes("youtube.com")){
+   if(u.pathname==="/watch") return u.searchParams.get("v");
+   let partes=u.pathname.split("/");
+   if(["embed","shorts","live"].includes(partes[1])) return partes[2];
+  }
+ }catch(e){}
+ return null;
+}
+
+function adicionar(){
+ let nome=document.getElementById("nome").value.trim();
+ let link=document.getElementById("link").value.trim();
+ let id=extrairId(link);
+ if(!id){alert("Insira um link válido do YouTube.");return;}
+ aulas.push({nome:nome||"Videoaula "+(aulas.length+1),id});
+ salvar();
+ document.getElementById("nome").value="";
+ document.getElementById("link").value="";
+}
+
+function mostrarLista(){
+ let div=document.getElementById("lista");
+ div.innerHTML="";
+ if(!aulas.length){
+  div.innerHTML='<div class="vazio">Nenhuma aula cadastrada.</div>';
+  return;
+ }
+ aulas.forEach((a,i)=>{
+  let item=document.createElement("div");
+  item.className="aula"+(i===atual?" ativa":"");
+  let nome=document.createElement("div");
+  nome.className="nome";
+  nome.textContent=(i+1)+". "+a.nome;
+  let tocar=document.createElement("button");
+  tocar.textContent="▶";
+  tocar.onclick=()=>reproduzir(i);
+  let excluir=document.createElement("button");
+  excluir.className="secundario";
+  excluir.textContent="✕";
+  excluir.onclick=()=>remover(i);
+  item.append(nome,tocar,excluir);
+  div.appendChild(item);
+ });
+}
+
+function atualizarStatus(texto){
+ document.getElementById("status").textContent=texto;
+ mostrarLista();
+}
+
+function reproduzir(indice){
+ if(indice<0||indice>=aulas.length)return;
+ atual=indice;
+ if(!pronto){
+  atualizarStatus("Carregando o player do YouTube...");
+  return;
+ }
+ player.loadVideoById(aulas[atual].id);
+ atualizarStatus("Reproduzindo: "+aulas[atual].nome);
+}
+
+function iniciar(){
+ if(!aulas.length){alert("Cadastre pelo menos uma aula.");return;}
+ if(!pronto){
+  alert("O player ainda está carregando. Aguarde alguns segundos e tente novamente.");
+  return;
+ }
+ if(player.getPlayerState()===1){
+  player.playVideo();
+ }else{
+  if(player.getPlayerState()===-1 || player.getPlayerState()===5){
+   reproduzir(atual);
+  }else{
+   player.playVideo();
+  }
+ }
+}
+
+function pausar(){
+ if(pronto)player.pauseVideo();
+}
+
+function avancar(){
+ if(atual<aulas.length-1)reproduzir(atual+1);
+ else atualizarStatus("Você chegou ao final da sua lista de estudos!");
+}
+
+function remover(i){
+ if(!confirm("Deseja remover esta aula?"))return;
+ aulas.splice(i,1);
+ if(i<atual)atual--;
+ if(atual>=aulas.length)atual=Math.max(0,aulas.length-1);
+ salvar();
+ if(aulas.length&&pronto)reproduzir(atual);
+ else atualizarStatus("Aula removida.");
+}
+
+function limpar(){
+ if(!confirm("Deseja apagar todas as aulas cadastradas?"))return;
+ aulas=[];
+ atual=0;
+ salvar();
+ atualizarStatus("Lista limpa.");
+}
+
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player("player",{
+  videoId:"",
+  playerVars:{
+   playsinline:1,
+   rel:0
+  },
+  events:{
+   onReady:function(){
+    pronto=true;
+    atualizarStatus("Player pronto. Você já pode iniciar seus estudos.");
+   },
+   onStateChange:function(event){
+    if(event.data===YT.PlayerState.ENDED){
+     if(atual<aulas.length-1){
+      reproduzir(atual+1);
+     }else{
+      atualizarStatus("Parabéns! Todas as aulas foram reproduzidas.");
+     }
+    }
+   },
+   onError:function(){
+    atualizarStatus("Não foi possível reproduzir este vídeo. Verifique as permissões ou o link.");
+   }
+  }
+ });
+}
+
+let script=document.createElement("script");
+script.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(script);
+
+mostrarLista();
+</script>
+</body>
+</html>
