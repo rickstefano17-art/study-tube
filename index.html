@@ -1,73 +1,692 @@
-lang="pt-BR">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>STUDY TUBE 2.0</title>
-
+<title>STUDY TUBE 7.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial;padding:18px}
-.container{max-width:900px;margin:auto}
-header{text-align:center;padding:22px}
-.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#e50914}
-.subtitulo{color:#999;font-size:12px;margin-top:8px}
-.card{background:#171717;border:1px solid #292929;border-radius:15px;padding:18px;margin-bottom:18px}
-h2{font-size:17px;margin:0 0 15px}
-input,select{width:100%;padding:13px;background:#101010;border:1px solid #333;border-radius:9px;color:white;margin-bottom:10px}
-button{border:0;border-radius:9px;padding:12px 15px;background:#e50914;color:white;font-weight:bold;cursor:pointer}
-button.sec{background:#333}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.conta{background:#222;border:1px solid #333;border-radius:10px;padding:12px}
-.conta strong{display:block;margin-bottom:7px}
-.email{font-size:12px;color:#bbb;overflow-wrap:anywhere;margin:8px 0}
-.estado{font-size:12px;color:#aaa;margin-bottom:10px}
-.acoes{display:flex;gap:8px;flex-wrap:wrap}
-.acoes button{flex:1}
-.player{width:100%;aspect-ratio:16/9;background:black;border-radius:12px;overflow:hidden}
-#player{width:100%;height:100%}
-.status{color:#aaa;font-size:13px;margin-top:12px}
-.progresso{height:7px;background:#333;border-radius:10px;margin-top:12px;overflow:hidden}
-#barra{height:100%;width:0;background:#e50914}
-.aula{background:#222;padding:13px;border-radius:9px;margin-top:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.aula.ativa{border:1px solid #e50914}
-.nome{flex:1;min-width:120px;font-size:13px;overflow-wrap:anywhere}
-.aula button{padding:8px 10px;font-size:12px}
-.aviso{font-size:12px;color:#aaa;line-height:1.5}
-.vazio{text-align:center;color:#888;padding:15px}
-.rodape{text-align:center;color:#666;font-size:11px;padding:20px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+body{margin:0;padding:14px;background:#090909;color:#f5f5f7;font-family:Arial,sans-serif}
+main{max-width:900px;margin:auto}
+header,.card{background:#171717;border:1px solid #303030;border-radius:16px;padding:17px;margin:13px 0}
+header{background:linear-gradient(135deg,#242424,#111)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{background:#e50914;border-radius:12px;padding:12px;font-size:22px}
+h1{font-size:21px;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:15px;margin:12px 0 8px}
+.sub,.small{color:#aaa;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.stat{background:#252525;padding:13px;border-radius:11px}
+.stat strong{font-size:24px;display:block}
+.stat span{font-size:11px;color:#aaa}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #3b3b3b;border-radius:9px;background:#252525;color:white;font-size:15px}
+button{padding:11px 13px;border:0;border-radius:9px;background:#e50914;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4}
+.full{width:100%;margin-top:7px}
+.secondary{background:#393939}
+.danger{background:#54272b;color:#ffb5b8}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.account,.video,.report-row{background:#252525;border-radius:11px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
+.account.active{border:1px solid #e50914}
+.account strong{display:block;margin-bottom:7px}
+.account button{width:100%;margin-top:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;background:#392126;color:#ff858a;border-radius:20px;padding:5px 9px;font-size:11px}
+.progress-bg{height:9px;background:#3b3b3b;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress-fill{height:100%;background:#e50914;border-radius:20%;transition:width .2s}
+.actions{display:flex;gap:8px;margin-top:9px}
+.actions button{flex:1}
+.done{color:#70d99a;font-size:12px;font-weight:bold}
+.pending{color:#c0c0c0;font-size:12px}
+hr{border:0;border-top:1px solid #343434;margin:14px 0}
+.note{background:#252525;border-left:3px solid #e50914;padding:10px;border-radius:7px;color:#ccc;font-size:12px}
+footer{text-align:center;padding:18px;color:#aaa;font-size:11px}
+.video-account{color:#ff858a;font-size:12px;margin-top:8px}
+@media(max-width:460px){body{padding:8px}.account-grid{grid-template-columns:1fr}header,.card{padding:14px}.actions button{padding:11px 8px}}
 </style>
 </head>
-
 <body>
-<div class="container">
+<main>
 <header>
- <div class="logo">STUDY <span>TUBE</span></div>
- <div class="subtitulo">SUA CENTRAL INTELIGENTE DE VIDEOAULAS</div>
+ <div class="logo">
+  <div class="logo-icon">▶</div>
+  <div>
+   <h1>STUDY TUBE</h1>
+   <div class="sub">PAINEL PREMIUM · VERSÃO 7.0</div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="totalContas">0</strong><span>CONTAS CADASTRADAS</span></div>
+  <div class="stat"><strong id="totalVideos">0</strong><span>AULAS NA LISTA</span></div>
+  <div class="stat"><strong id="totalConcluidos">0</strong><span>CONCLUSÕES REGISTRADAS</span></div>
+  <div class="stat"><strong id="totalPendentes">0</strong><span>AULAS PENDENTES</span></div>
+ </div>
 </header>
 
-<div class="card">
- <h2>👤 Minhas 8 contas Google</h2>
- <p class="aviso">Conecte cada conta separadamente. As sessões são administradas pelo Firebase neste navegador.</p>
- <div id="contas" class="grid">Carregando contas...</div>
- <p id="authStatus" class="status">Inicializando autenticação...</p>
-</div>
+<section class="card">
+ <h2>01 · Visão geral das contas</h2>
+ <p class="small">Selecione uma conta para consultar seu progresso individual.</p>
+ <div id="painelContas" class="account-grid"></div>
+</section>
 
-<div class="card">
- <h2>🎬 Reprodução de videoaulas</h2>
- <div class="player"><div id="player"></div></div>
- <div id="status" class="status">Adicione suas aulas para começar.</div>
- <div class="progresso"><div id="barra"></div></div>
- <div class="acoes" style="margin-top:15px">
-  <button onclick="iniciar()">▶ INICIAR ESTUDOS</button>
-  <button class="sec" onclick="pausar()">Ⅱ PAUSAR</button>
-  <button class="sec" onclick="avancar()">PRÓXIMA ⏭</button>
+<section class="card">
+ <h2>02 · Conta selecionada</h2>
+ <select id="contaSelecionada"><option value="">Selecione uma conta</option></select>
+ <p class="small" id="contaAtual">Nenhuma conta selecionada.</p>
+ <hr>
+ <h3>Adicionar conta</h3>
+ <input id="nomeConta" placeholder="Nome para identificar a conta">
+ <button class="full" id="adicionarConta">+ Adicionar conta</button>
+</section>
+
+<section class="card">
+ <h2>03 · Biblioteca de aulas</h2>
+ <p class="small">Cadastre uma aula e escolha a conta do YouTube relacionada a ela.</p>
+ <input id="nomeVideo" placeholder="Nome da aula">
+ <input id="linkVideo" placeholder="Link HTTPS do YouTube">
+ <label class="small" for="contaDoVideo">Conta responsável por esta aula</label>
+ <select id="contaDoVideo"><option value="">Selecione a conta da aula</option></select>
+ <button class="full" id="adicionarVideo">+ Adicionar aula</button>
+ <hr>
+ <h3>Pesquisar aulas</h3>
+ <input id="pesquisaVideo" placeholder="Digite parte do nome ou do link...">
+ <div id="listaVideos"></div>
+</section>
+
+<section class="card">
+ <h2>04 · Progresso individual</h2>
+ <p id="resumoHistorico" class="small">Selecione uma conta.</p>
+ <div class="row">
+  <strong id="posicao">Aula 0 de 0</strong>
+  <span class="pill" id="percentual">0%</span>
  </div>
-</div>
+ <div class="progress-bg"><div class="progress-fill" id="barraProgresso"></div></div>
+ <div class="video" id="videoAtual">Nenhuma aula selecionada.</div>
+ <button class="full" id="marcarConcluido" disabled>Marcar como concluída</button>
+ <div class="actions">
+  <button class="secondary" id="anterior" disabled>Anterior</button>
+  <button id="proximo" disabled>Próxima</button>
+ </div>
+ <button class="full" id="abrir" disabled>▶ Abrir no YouTube</button>
+ <p class="small">A conclusão é manual. O aplicativo não automatiza visualizações, reprodução ou anúncios.</p>
+</section>
 
-<div class="card">
- <h2>➕ Cadastrar videoaula</h2>
- <input id="nome" placeholder="Nome
+<section class="card">
+ <h2>05 · Relatórios detalhados</h2>
+ <p class="small">Resumo de andamento por conta.</p>
+ <div id="relatorios"></div>
+</section>
+
+<section class="card">
+ <h2>06 · Histórico da conta</h2>
+ <div id="historico"></div>
+</section>
+
+<section class="card">
+ <h2>07 · Backup e restauração</h2>
+ <p class="small">Guarde uma cópia dos cadastros e históricos em um arquivo no seu celular.</p>
+ <button class="full" id="exportar">⬇ Baixar backup completo</button>
+ <h3>Restaurar um backup</h3>
+ <input type="file" id="arquivoBackup" accept=".json,application/json">
+ <button class="full secondary" id="importar">Restaurar dados do arquivo</button>
+ <p class="note">A restauração substitui os dados atuais pelos dados contidos no arquivo. Faça um backup antes de restaurar.</p>
+ <p id="statusBackup" class="small" aria-live="polite"></p>
+</section>
+
+<footer>STUDY TUBE 7.0 · PAINEL DE ORGANIZAÇÃO DE ESTUDOS</footer>
+</main>
+
+<script>
+const ler=(chave,padrao)=>{
+ try{
+  const valor=JSON.parse(localStorage.getItem(chave));
+  return valor!==null&&typeof valor==="object"?valor:padrao;
+ }catch(e){return padrao;}
+};
+
+let contas=ler("contasYT",[]);
+let videos=ler("videosYT",[]);
+let contaAtiva=localStorage.getItem("contaAtivaYT")||"";
+let historico=ler("historicoYT",{});
+
+if(!Array.isArray(contas))contas=[];
+if(!Array.isArray(videos))videos=[];
+if(!historico||typeof historico!=="object")historico={};
+
+/* Compatibilidade com os dados da versão 6.0.
+   As aulas antigas continuam cadastradas e podem receber
+   a conta correspondente diretamente na biblioteca. */
+videos=videos.map(v=>({
+ nome:v.nome||"Aula sem nome",
+ link:v.link||"",
+ conta:v.conta||""
+}));
+
+function nomeAtual(){
+ return contaAtiva!==""?contas[Number(contaAtiva)]:null;
+}
+
+function registroAtual(){
+ const nome=nomeAtual();
+ if(!nome)return null;
+ if(!historico[nome])historico[nome]={indice:0,concluidos:[]};
+ if(!Array.isArray(historico[nome].concluidos))historico[nome].concluidos=[];
+ if(typeof historico[nome].indice!=="number")historico[nome].indice=0;
+ return historico[nome];
+}
+
+function indiceAtual(){
+ const reg=registroAtual();
+ return reg?Math.min(reg.indice,Math.max(0,videos.length-1)):0;
+}
+
+function salvar(){
+ localStorage.setItem("contasYT",JSON.stringify(contas));
+ localStorage.setItem("videosYT",JSON.stringify(videos));
+ localStorage.setItem("contaAtivaYT",contaAtiva);
+ localStorage.setItem("historicoYT",JSON.stringify(historico));
+ const reg=registroAtual();
+ if(reg)localStorage.setItem("indiceYT",String(reg.indice));
+}
+
+function botao(texto,acao,classe){
+ const b=document.createElement("button");
+ b.textContent=texto;
+ b.className=classe||"";
+ b.onclick=acao;
+ return b;
+}
+
+function contarConcluidos(reg){
+ return videos.filter(v=>reg&&Array.isArray(reg.concluidos)&&reg.concluidos.includes(v.link)).length;
+}
+
+function preencherContas(){
+ const select=document.getElementById("contaSelecionada");
+ const selectVideo=document.getElementById("contaDoVideo");
+
+ select.replaceChildren();
+ selectVideo.replaceChildren();
+
+ const primeira=document.createElement("option");
+ primeira.value="";
+ primeira.textContent="Selecione uma conta";
+ select.appendChild(primeira);
+
+ const primeiraVideo=document.createElement("option");
+ primeiraVideo.value="";
+ primeiraVideo.textContent="Selecione a conta da aula";
+ selectVideo.appendChild(primeiraVideo);
+
+ contas.forEach((nome,i)=>{
+  const op=document.createElement("option");
+  op.value=String(i);
+  op.textContent="Conta "+(i+1)+" — "+nome;
+  select.appendChild(op);
+
+  const opVideo=document.createElement("option");
+  opVideo.value=nome;
+  opVideo.textContent="Conta "+(i+1)+" — "+nome;
+  selectVideo.appendChild(opVideo);
+ });
+
+ select.value=contaAtiva;
+}
+
+function desenhar(){
+ preencherContas();
+
+ const painel=document.getElementById("painelContas");
+ painel.replaceChildren();
+
+ contas.forEach((nome,i)=>{
+  const reg=historico[nome]||{indice:0,concluidos:[]};
+  const feitos=contarConcluidos(reg);
+  const pct=videos.length?Math.round(feitos/videos.length*100):0;
+
+  const card=document.createElement("div");
+  card.className="account"+(contaAtiva===String(i)?" active":"");
+
+  const titulo=document.createElement("strong");
+  titulo.textContent="CONTA "+(i+1);
+  card.appendChild(titulo);
+
+  const desc=document.createElement("div");
+  desc.className="small";
+  desc.textContent=nome;
+  card.appendChild(desc);
+
+  const barra=document.createElement("div");
+  barra.className="progress-bg";
+  const fill=document.createElement("div");
+  fill.className="progress-fill";
+  fill.style.width=pct+"%";
+  barra.appendChild(fill);
+  card.appendChild(barra);
+
+  const resumo=document.createElement("div");
+  resumo.className="small";
+  resumo.textContent=feitos+" de "+videos.length+" concluídas";
+  card.appendChild(resumo);
+
+  card.appendChild(botao(
+   contaAtiva===String(i)?"Conta selecionada":"Selecionar conta",
+   ()=>{
+    contaAtiva=String(i);
+    registroAtual();
+    salvar();
+    desenhar();
+   },
+   contaAtiva===String(i)?"":"secondary"
+  ));
+
+  card.appendChild(botao("Excluir conta",()=>{
+   if(!confirm("Excluir esta conta e seu histórico?"))return;
+   delete historico[nome];
+   contas.splice(i,1);
+   videos.forEach(v=>{if(v.conta===nome)v.conta="";});
+   contaAtiva="";
+   salvar();
+   desenhar();
+  },"danger"));
+
+  painel.appendChild(card);
+ });
+
+ document.getElementById("totalContas").textContent=contas.length;
+ document.getElementById("totalVideos").textContent=videos.length;
+
+ let concluidos=0;
+ contas.forEach(nome=>concluidos+=contarConcluidos(historico[nome]));
+
+ document.getElementById("totalConcluidos").textContent=concluidos;
+ document.getElementById("totalPendentes").textContent=
+  Math.max(0,contas.length*videos.length-concluidos);
+
+ document.getElementById("contaAtual").textContent=
+  nomeAtual()?"Conta selecionada: "+nomeAtual():"Nenhuma conta selecionada.";
+
+ const lista=document.getElementById("listaVideos");
+ lista.replaceChildren();
+
+ const termo=document.getElementById("pesquisaVideo").value.trim().toLocaleLowerCase("pt-BR");
+ const encontrados=videos.map((v,i)=>({v,i})).filter(x=>
+  (x.v.nome+" "+x.v.link+" "+x.v.conta).toLocaleLowerCase("pt-BR").includes(termo)
+ );
+
+ if(!encontrados.length){
+  lista.textContent=videos.length?"Nenhuma aula encontrada.":"Nenhuma aula cadastrada.";
+ }
+
+ encontrados.forEach(({v,i})=>{
+  const item=document.createElement("div");
+  item.className="video";
+
+  const nome=document.createElement("strong");
+  nome.textContent=(i+1)+". "+v.nome;
+  item.appendChild(nome);
+
+  const conta=document.createElement("div");
+  conta.className="video-account";
+  conta.textContent=v.conta?
+   "Conta vinculada: "+v.conta:
+   "Atenção: esta aula ainda não tem conta vinculada.";
+  item.appendChild(conta);
+
+  const seletor=document.createElement("select");
+  const vazio=document.createElement("option");
+  vazio.value="";
+  vazio.textContent="Escolher conta para esta aula";
+  seletor.appendChild(vazio);
+
+  contas.forEach(c=>{
+   const op=document.createElement("option");
+   op.value=c;
+   op.textContent=c;
+   seletor.appendChild(op);
+  });
+
+  seletor.value=v.conta||"";
+  item.appendChild(seletor);
+
+  item.appendChild(botao("Salvar vínculo",()=>{
+   if(!seletor.value){
+    alert("Escolha uma conta para esta aula.");
+    return;
+   }
+   v.conta=seletor.value;
+   salvar();
+   desenhar();
+   alert("Conta vinculada à aula com sucesso.");
+  }));
+
+  item.appendChild(botao("Excluir aula",()=>{
+   if(!confirm("Excluir esta aula da biblioteca?"))return;
+   videos.splice(i,1);
+   Object.values(historico).forEach(reg=>{
+    if(Array.isArray(reg.concluidos))
+     reg.concluidos=reg.concluidos.filter(link=>link!==v.link);
+    if(reg.indice>=videos.length)
+     reg.indice=Math.max(0,videos.length-1);
+   });
+   salvar();
+   desenhar();
+  },"danger"));
+
+  lista.appendChild(item);
+ });
+
+ atualizarTela();
+ desenharRelatorios();
+}
+
+function atualizarTela(){
+ const reg=registroAtual();
+ const total=videos.length;
+ const indice=indiceAtual();
+ const video=videos[indice];
+ const feitos=contarConcluidos(reg);
+ const pct=total?Math.round(feitos/total*100):0;
+
+ document.getElementById("resumoHistorico").textContent=
+  nomeAtual()?
+  feitos+" de "+total+" aulas concluídas para "+nomeAtual()+".":
+  "Selecione uma conta para ver seu histórico.";
+
+ document.getElementById("posicao").textContent=
+  total?"Posição atual: "+(indice+1)+" de "+total:"Aula 0 de 0";
+
+ document.getElementById("percentual").textContent=pct+"%";
+ document.getElementById("barraProgresso").style.width=pct+"%";
+
+ const area=document.getElementById("videoAtual");
+ area.replaceChildren();
+
+ if(video){
+  const t=document.createElement("strong");
+  t.textContent=video.nome;
+  area.appendChild(t);
+
+  const conta=document.createElement("p");
+  conta.className="video-account";
+  conta.textContent=video.conta?
+   "Conta relacionada: "+video.conta:
+   "Esta aula ainda não tem conta vinculada.";
+  area.appendChild(conta);
+
+  const feito=reg&&reg.concluidos.includes(video.link);
+  const s=document.createElement("p");
+  s.className=feito?"done":"pending";
+  s.textContent=feito?"✓ CONCLUÍDA":"○ PENDENTE";
+  area.appendChild(s);
+ }else{
+  area.textContent="Nenhuma aula selecionada.";
+ }
+
+ document.getElementById("marcarConcluido").disabled=!video||!reg;
+ document.getElementById("marcarConcluido").textContent=
+  video&&reg&&reg.concluidos.includes(video.link)?
+  "Desmarcar conclusão":"Marcar como concluída";
+
+ document.getElementById("anterior").disabled=!reg||indice===0;
+ document.getElementById("proximo").disabled=!reg||indice>=total-1;
+ document.getElementById("abrir").disabled=!video||!reg;
+
+ const hist=document.getElementById("historico");
+ hist.replaceChildren();
+
+ if(!nomeAtual()){
+  hist.textContent="Selecione uma conta para consultar o histórico.";
+  return;
+ }
+
+ videos.forEach((v,i)=>{
+  const feito=reg.concluidos.includes(v.link);
+  const item=document.createElement("div");
+  item.className="video";
+  item.textContent=(feito?"✓ ":"○ ")+(i+1)+". "+v.nome+
+   (feito?" — Concluída":" — Pendente");
+  item.style.color=feito?"#70d99a":"#c0c0c0";
+  hist.appendChild(item);
+ });
+}
+
+function desenharRelatorios(){
+ const area=document.getElementById("relatorios");
+ area.replaceChildren();
+
+ if(!contas.length){
+  area.textContent="Cadastre uma conta para visualizar relatórios.";
+  return;
+ }
+
+ contas.forEach((nome,i)=>{
+  const reg=historico[nome]||{concluidos:[]};
+  const feitos=contarConcluidos(reg);
+  const pendentes=Math.max(0,videos.length-feitos);
+  const pct=videos.length?Math.round(feitos/videos.length*100):0;
+
+  const item=document.createElement("div");
+  item.className="report-row";
+
+  const linha=document.createElement("div");
+  linha.className="row";
+
+  const titulo=document.createElement("strong");
+  titulo.textContent="Conta "+(i+1)+" — "+nome;
+
+  const percentual=document.createElement("span");
+  percentual.className="pill";
+  percentual.textContent=pct+"%";
+
+  linha.append(titulo,percentual);
+  item.appendChild(linha);
+
+  const p=document.createElement("div");
+  p.className="progress-bg";
+
+  const f=document.createElement("div");
+  f.className="progress-fill";
+  f.style.width=pct+"%";
+  p.appendChild(f);
+  item.appendChild(p);
+
+  const detalhe=document.createElement("div");
+  detalhe.className="small";
+  detalhe.textContent=feitos+" concluídas · "+pendentes+" pendentes";
+  item.appendChild(detalhe);
+
+  area.appendChild(item);
+ });
+}
+
+document.getElementById("adicionarConta").onclick=()=>{
+ const nome=document.getElementById("nomeConta").value.trim();
+
+ if(!nome)return alert("Digite o nome da conta.");
+ if(contas.length>=8)return alert("Limite de 8 contas.");
+ if(contas.includes(nome))return alert("Já existe uma conta com esse nome.");
+
+ contas.push(nome);
+ document.getElementById("nomeConta").value="";
+ salvar();
+ desenhar();
+};
+
+document.getElementById("contaSelecionada").onchange=e=>{
+ contaAtiva=e.target.value;
+
+ if(contaAtiva!==""&&!historico[nomeAtual()])
+  historico[nomeAtual()]={indice:0,concluidos:[]};
+
+ salvar();
+ desenhar();
+};
+
+document.getElementById("adicionarVideo").onclick=()=>{
+ const nome=document.getElementById("nomeVideo").value.trim();
+ const link=document.getElementById("linkVideo").value.trim();
+ const conta=document.getElementById("contaDoVideo").value;
+
+ if(!nome||!link)return alert("Preencha o nome e o link da aula.");
+ if(!conta)return alert("Selecione a conta relacionada a esta aula.");
+
+ try{
+  const u=new URL(link);
+  if(!["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(u.hostname)||u.protocol!=="https:")
+   throw Error();
+ }catch(e){
+  return alert("Digite um link HTTPS válido do YouTube.");
+ }
+
+ videos.push({nome,link,conta});
+
+ document.getElementById("nomeVideo").value="";
+ document.getElementById("linkVideo").value="";
+ document.getElementById("contaDoVideo").value="";
+
+ salvar();
+ desenhar();
+};
+
+document.getElementById("pesquisaVideo").oninput=desenhar;
+
+document.getElementById("anterior").onclick=()=>{
+ const reg=registroAtual();
+ if(reg&&reg.indice>0){
+  reg.indice--;
+  salvar();
+  atualizarTela();
+ }
+};
+
+document.getElementById("proximo").onclick=()=>{
+ const reg=registroAtual();
+ if(reg&&reg.indice<videos.length-1){
+  reg.indice++;
+  salvar();
+  atualizarTela();
+ }
+};
+
+document.getElementById("marcarConcluido").onclick=()=>{
+ const reg=registroAtual();
+ const video=videos[indiceAtual()];
+ if(!reg||!video)return;
+
+ const pos=reg.concluidos.indexOf(video.link);
+ if(pos>=0)reg.concluidos.splice(pos,1);
+ else reg.concluidos.push(video.link);
+
+ salvar();
+ desenhar();
+};
+
+/* Abre o link HTTPS original.
+   O Android poderá encaminhar ao aplicativo do YouTube
+   conforme as configurações de links compatíveis do aparelho. */
+document.getElementById("abrir").onclick=()=>{
+ const video=videos[indiceAtual()];
+ if(!video||!registroAtual())return;
+
+ if(video.conta){
+  alert("Aula vinculada à conta: "+video.conta+
+   "\n\nConfira se essa é a conta ativa no YouTube antes de assistir.");
+ }else{
+  alert("Esta aula ainda não tem uma conta vinculada. Você pode vinculá-la na Biblioteca de aulas.");
+ }
+
+ salvar();
+ window.open(video.link,"_blank","noopener");
+};
+
+document.getElementById("exportar").onclick=()=>{
+ salvar();
+
+ const backup={
+  app:"STUDY TUBE",
+  versao:"7.0",
+  data:new Date().toISOString(),
+  contas,
+  videos,
+  contaAtiva,
+  historico,
+  indiceYT:localStorage.getItem("indiceYT")||"0"
+ };
+
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="backup-study-tube.json";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+
+ document.getElementById("statusBackup").textContent=
+  "Backup preparado para baixar. Confira a pasta Downloads do celular.";
+};
+
+document.getElementById("importar").onclick=()=>{
+ const file=document.getElementById("arquivoBackup").files[0];
+
+ if(!file)return alert("Primeiro escolha o arquivo de backup.");
+ if(!confirm("Atenção: a restauração substituirá as contas, aulas e históricos atuais. Deseja continuar?"))return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  try{
+   const b=JSON.parse(reader.result);
+
+   if(!Array.isArray(b.contas)||!Array.isArray(b.videos)||
+      !b.historico||typeof b.historico!=="object")
+    throw Error("Arquivo incompatível");
+
+   if(!b.videos.every(v=>v&&typeof v.nome==="string"&&typeof v.link==="string"))
+    throw Error("Lista de aulas inválida");
+
+   contas=b.contas;
+   videos=b.videos.map(v=>({
+    nome:v.nome,
+    link:v.link,
+    conta:v.conta||""
+   }));
+   historico=b.historico;
+   contaAtiva=typeof b.contaAtiva==="string"?b.contaAtiva:"";
+
+   if(contaAtiva!==""&&!contas[Number(contaAtiva)])contaAtiva="";
+
+   localStorage.setItem("indiceYT",String(b.indiceYT||"0"));
+   salvar();
+   desenhar();
+
+   document.getElementById("statusBackup").textContent=
+    "Restauração concluída.";
+  }catch(e){
+   alert("Não foi possível restaurar. Confira se escolheu um backup válido deste aplicativo.");
+  }
+ };
+
+ reader.readAsText(file);
+};
+
+/* Inicialização: mantém os dados já existentes da versão 6.0. */
+if(contaAtiva!==""&&!contas[Number(contaAtiva)])contaAtiva="";
+
+if(contaAtiva!==""&&!historico[nomeAtual()]){
+ historico[nomeAtual()]={
+  indice:Math.max(0,Number(localStorage.getItem("indiceYT")||0)),
+  concluidos:[]
+ };
+}
+
+salvar();
+desenhar();
+</script>
+</body>
+</html>
